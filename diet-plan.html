@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diet Plan</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        font-size: 11pt;
+        line-height: 1.55;
+        color: #1a1a1a;
+        background-color: #fff;
+        background-image:
+          linear-gradient(#ececec 1px, transparent 1px),
+          linear-gradient(90deg, #ececec 1px, transparent 1px);
+        background-size: 24px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5vh 24px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .sheet {
+        width: min(8.5in, 100%);
+        height: 90vh;
+        background: #fff;
+        border: 1.5px solid #222;
+        display: grid;
+        grid-template-columns: 1.1fr 3fr 0.55fr 0.65fr;
+        grid-template-rows: auto auto auto repeat(6, 1fr) auto;
+      }
+
+      .cell {
+        border: 1px solid #d8d8d8;
+        padding: 1.4vh 1.6vw;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .head {
+        font-size: 8pt;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #888;
+        background: #fafafa;
+      }
+
+      .title {
+        grid-column: 1 / -1;
+        font-size: 12pt;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 2vh 1.6vw;
+        background: #fff;
+        border-bottom: 1.5px solid #222;
+        justify-content: center;
+      }
+
+      .stats {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        border-bottom: 1.5px solid #222;
+      }
+
+      .stats .cell {
+        border-top: none;
+        border-bottom: none;
+        padding: 2.2vh 2vw;
+        gap: 1vh;
+      }
+
+      .stats .cell:first-child {
+        border-left: none;
+      }
+      .stats .cell:last-child {
+        border-right: none;
+      }
+
+      .stat-val {
+        font-size: 13pt;
+        font-weight: 600;
+        color: #111;
+      }
+
+      .meal {
+        font-weight: 600;
+        font-size: 10pt;
+        color: #222;
+      }
+
+      .food {
+        color: #444;
+      }
+
+      .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        color: #333;
+        align-items: flex-end;
+      }
+
+      .head.num {
+        align-items: flex-end;
+      }
+
+      .total {
+        font-weight: 600;
+        background: #fafafa;
+        border-top: 1.5px solid #222;
+      }
+
+      @media print {
+        @page {
+          size: letter portrait;
+          margin: 0.45in;
+        }
+
+        html,
+        body {
+          height: auto;
+        }
+
+        body {
+          padding: 0;
+          background: #fff !important;
+          background-image: none !important;
+          display: block;
+          font-size: 10pt;
+        }
+
+        .sheet {
+          width: 100%;
+          height: 10.1in;
+          border: 1.5px solid #222;
+        }
+
+        .cell {
+          padding: 14px 16px;
+        }
+
+        .title {
+          padding: 18px 16px;
+          font-size: 11pt;
+        }
+
+        .stats .cell {
+          padding: 20px 18px;
+        }
+
+        .stat-val {
+          font-size: 12pt;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet">
+      <div class="cell title">Diet Plan</div>
+
+      <div class="stats">
+        <div class="cell">
+          <div class="head">Current Weight</div>
+          <div class="stat-val">100 kg</div>
+        </div>
+        <div class="cell">
+          <div class="head">Daily Calories</div>
+          <div class="stat-val">~1,950</div>
+        </div>
+        <div class="cell">
+          <div class="head">Daily Protein</div>
+          <div class="stat-val">~165–170g</div>
+        </div>
+      </div>
+
+      <div class="cell head">Meal</div>
+      <div class="cell head">Food</div>
+      <div class="cell head num">Cal</div>
+      <div class="cell head num">Protein</div>
+
+      <div class="cell meal">Pre-Workout</div>
+      <div class="cell food">500ml lemon water; 1 medium banana</div>
+      <div class="cell num">~105</div>
+      <div class="cell num">~1g</div>
+
+      <div class="cell meal">Meal 1 - Breakfast</div>
+      <div class="cell food">
+        Smoothie: 1 scoop Naked Whey, 100g strawberries, 75g blueberries, 30–40g
+        spinach, ½ apple, water + ice. Plus 50g oats.
+      </div>
+      <div class="cell num">~420–450</div>
+      <div class="cell num">~32–34g</div>
+
+      <div class="cell meal">Meal 2 - Lunch</div>
+      <div class="cell food">
+        150g Verka paneer (lemon pepper), 1.5 cups dal, 2 rotis, large salad
+      </div>
+      <div class="cell num">~650</div>
+      <div class="cell num">~50–54g</div>
+
+      <div class="cell meal">Meal 3 - Evening</div>
+      <div class="cell food">100g Verka paneer, ½ avocado, lemon pepper</div>
+      <div class="cell num">~280–320</div>
+      <div class="cell num">~20g</div>
+
+      <div class="cell meal">Meal 4 - Dinner</div>
+      <div class="cell food">
+        150g Verka paneer, mixed sabzi (minimal oil), 1 roti, large salad,
+        broccoli/greens
+      </div>
+      <div class="cell num">~450–500</div>
+      <div class="cell num">~35g</div>
+
+      <div class="cell meal">Before Bed</div>
+      <div class="cell food">1 scoop Naked Whey in water</div>
+      <div class="cell num">~120</div>
+      <div class="cell num">~25g</div>
+
+      <div class="cell meal total">Daily total</div>
+      <div class="cell total"></div>
+      <div class="cell num total">~1,950</div>
+      <div class="cell num total">~165–170g</div>
+    </div>
+  </body>
+</html>
